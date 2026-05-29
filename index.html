@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALISSENCE — Jabones Artesanales</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F0E8D8;
+    --gold: #C9A96E;
+    --gold-dark: #8B6E3E;
+    --brown: #5C3D2E;
+    --text: #2C1F14;
+    --text-soft: #7A5C44;
+    --green: #4A6741;
+    --lavender: #7B6B8D;
+    --charcoal: #2D2D2D;
+    --red: #8B3A3A;
+    --pine: #2D5016;
+    --mint: #3A7A6A;
+    --oat: #C4A882;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── SPLASH ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 1000;
+    background: var(--brown);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #splash.hidden { opacity: 0; visibility: hidden; }
+
+  .splash-texture {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(201,169,110,0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(201,169,110,0.1) 0%, transparent 50%);
+  }
+  .splash-inner { position: relative; text-align: center; padding: 2rem; }
+
+  .splash-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .splash-sub {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: rgba(201,169,110,0.6);
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+  .splash-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 0 auto 2.5rem;
+    opacity: 0.5;
+  }
+  .splash-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border: 1px solid rgba(250,247,242,0.3);
+    padding: 14px 32px;
+    transition: all 0.3s ease;
+  }
+  #splash:hover .splash-cta {
+    background: rgba(201,169,110,0.15);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .splash-cta-arrow { font-size: 1rem; transition: transform 0.3s ease; }
+  #splash:hover .splash-cta-arrow { transform: translateX(4px); }
+
+  /* ── MAIN SITE ── */
+  #site { opacity: 0; transition: opacity 0.8s ease 0.3s; }
+  #site.visible { opacity: 1; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--brown);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+  }
+  .header-tagline {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(201,169,110,0.5);
+    margin-top: 2px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    background: linear-gradient(160deg, var(--warm) 0%, var(--cream) 60%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-dark); }
+  .hero-body {
+    max-width: 620px; margin: 0 auto 2rem;
+    font-size: 1rem; line-height: 1.8;
+    color: var(--text-soft);
+    font-weight: 300;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; margin-bottom: 2.5rem;
+  }
+  .hero-pill {
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border: 1px solid rgba(201,169,110,0.4);
+    color: var(--gold-dark);
+    border-radius: 999px;
+  }
+  .scroll-hint {
+    font-size: 0.7rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--text-soft);
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center; padding: 3.5rem 2rem 2rem;
+  }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.45em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300;
+    color: var(--brown);
+  }
+
+  /* ── SOAP GRID ── */
+  #catalog { padding: 0 1.5rem 4rem; max-width: 1100px; margin: 0 auto; }
+  .soap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .soap-card {
+    background: #fff;
+    border: 1px solid rgba(92,61,46,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+  .soap-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(92,61,46,0.1);
+  }
+
+  .soap-swatch {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .soap-swatch-icon {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+  .soap-swatch-pattern {
+    position: absolute; inset: 0; opacity: 0.07;
+    background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+    background-size: 12px 12px;
+  }
+
+  .soap-info { padding: 1.25rem 1.25rem 1rem; }
+  .soap-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400;
+    color: var(--brown); margin-bottom: 4px;
+  }
+  .soap-desc {
+    font-size: 0.82rem; line-height: 1.6;
+    color: var(--text-soft); font-weight: 300;
+    margin-bottom: 1rem;
+  }
+  .soap-prices {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .price-tag {
+    font-size: 0.72rem; font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .price-tag:hover { opacity: 0.85; transform: scale(1.03); }
+  .price-sm { background: var(--warm); color: var(--brown); border: 1px solid rgba(92,61,46,0.15); }
+  .price-md { background: rgba(201,169,110,0.2); color: var(--gold-dark); border: 1px solid rgba(201,169,110,0.3); }
+  .price-lg { background: var(--gold); color: #fff; border: 1px solid var(--gold); }
+
+  /* ── MODAL ── */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(44,31,20,0.6);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    opacity: 0; visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  .modal-backdrop.open { opacity: 1; visibility: visible; }
+
+  .modal {
+    background: var(--cream);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 2px;
+    width: 100%; max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    padding: 2rem;
+  }
+  .modal-backdrop.open .modal { transform: translateY(0); }
+
+  .modal-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 1.5rem;
+  }
+  .modal-swatch-mini {
+    width: 48px; height: 48px; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--brown);
+  }
+  .modal-close {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.4rem; color: var(--text-soft);
+    padding: 4px; line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--brown); }
+
+  .modal-section-label {
+    font-size: 0.65rem; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .size-options {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .size-btn {
+    border: 1px solid rgba(92,61,46,0.2);
+    background: #fff; cursor: pointer;
+    padding: 10px 6px; text-align: center;
+    transition: all 0.2s ease; border-radius: 2px;
+  }
+  .size-btn.active {
+    background: var(--brown); border-color: var(--brown); color: #fff;
+  }
+  .size-btn:hover:not(.active) { border-color: var(--gold); }
+  .size-btn-label { font-size: 0.75rem; font-weight: 500; display: block; }
+  .size-btn-price { font-size: 0.85rem; color: var(--gold-dark); display: block; }
+  .size-btn.active .size-btn-price { color: rgba(255,255,255,0.75); }
+
+  .extras-box {
+    background: rgba(201,169,110,0.08);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 2px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .extra-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    gap: 8px;
+  }
+  .extra-row:last-child { border-bottom: none; }
+  .extra-info { flex: 1; }
+  .extra-name { font-size: 0.9rem; font-weight: 500; color: var(--brown); }
+  .extra-desc { font-size: 0.75rem; color: var(--text-soft); }
+  .extra-price { font-size: 0.8rem; color: var(--gold-dark); white-space: nowrap; }
+  .toggle-btn {
+    width: 38px; height: 22px; border-radius: 11px;
+    background: rgba(92,61,46,0.15); border: none; cursor: pointer;
+    position: relative; transition: background 0.3s ease; flex-shrink: 0;
+  }
+  .toggle-btn.on { background: var(--gold); }
+  .toggle-btn::after {
+    content: ''; position: absolute;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; top: 3px; left: 3px;
+    transition: transform 0.3s ease;
+  }
+  .toggle-btn.on::after { transform: translateX(16px); }
+
+  .qty-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .qty-control {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .qty-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid rgba(92,61,46,0.25); background: #fff;
+    cursor: pointer; font-size: 1.1rem; color: var(--brown);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .qty-btn:hover { background: var(--warm); }
+  .qty-num { font-size: 1.1rem; font-weight: 500; min-width: 20px; text-align: center; }
+
+  .modal-total {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400; color: var(--brown);
+  }
+
+  .btn-add {
+    width: 100%; padding: 14px;
+    background: var(--brown); color: var(--gold);
+    border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    transition: background 0.3s ease;
+    border-radius: 1px;
+  }
+  .btn-add:hover { background: var(--gold-dark); }
+
+  /* ── CART ── */
+  #cart-section {
+    background: var(--warm);
+    border-top: 1px solid rgba(201,169,110,0.2);
+    padding: 3rem 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+    display: none;
+  }
+  #cart-section.visible { display: block; }
+
+  .cart-items { margin-bottom: 2rem; }
+  .cart-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: #fff; border: 1px solid rgba(201,169,110,0.15);
+    padding: 1rem 1.25rem; margin-bottom: 0.5rem;
+    border-radius: 2px;
+  }
+  .cart-item-icon { font-size: 1.5rem; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 0.9rem; font-weight: 500; color: var(--brown); }
+  .cart-item-detail { font-size: 0.75rem; color: var(--text-soft); }
+  .cart-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--brown); }
+  .cart-item-remove {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.1rem; color: rgba(92,61,46,0.3);
+    transition: color 0.2s;
+  }
+  .cart-item-remove:hover { color: var(--red); }
+
+  /* ── ORDER MODAL ── */
+  .order-modal { max-width: 560px; }
+  .gift-banner {
+    background: linear-gradient(135deg, rgba(201,169,110,0.1), rgba(201,169,110,0.05));
+    border: 1px dashed rgba(201,169,110,0.5);
+    border-radius: 2px; padding: 1.25rem;
+    margin-bottom: 1.5rem; cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .gift-banner:hover, .gift-banner.selected {
+    background: linear-gradient(135deg, rgba(201,169,110,0.2), rgba(201,169,110,0.1));
+    border-color: var(--gold);
+  }
+  .gift-banner-header {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .gift-icon { font-size: 1.5rem; }
+  .gift-banner-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--brown); }
+  .gift-banner-sub { font-size: 0.78rem; color: var(--text-soft); }
+  .gift-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.4); background: #fff;
+    margin-left: auto; display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: transparent; transition: all 0.3s;
+  }
+  .gift-banner.selected .gift-check {
+    background: var(--gold); border-color: var(--gold); color: #fff;
+  }
+
+  .gift-options {
+    display: none; margin-top: 1rem;
+    border-top: 1px solid rgba(201,169,110,0.2);
+    padding-top: 1rem;
+  }
+  .gift-banner.selected .gift-options { display: block; }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-label {
+    display: block; font-size: 0.7rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--text-soft); margin-bottom: 5px;
+  }
+  .form-input {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid rgba(92,61,46,0.2); background: #fff;
+    font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    color: var(--text); border-radius: 2px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--gold); }
+
+  .wrap-options {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .wrap-btn {
+    border: 1px solid rgba(92,61,46,0.15); background: #fff;
+    cursor: pointer; padding: 10px 8px; text-align: center;
+    border-radius: 2px; transition: all 0.2s;
+  }
+  .wrap-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .wrap-btn:hover:not(.active) { border-color: var(--gold); }
+  .wrap-icon { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+  .wrap-label { font-size: 0.75rem; }
+
+  /* ── SUMMARY ── */
+  .order-summary {
+    background: var(--brown); color: var(--cream);
+    padding: 2rem; border-radius: 2px; text-align: center;
+    display: none;
+  }
+  .order-summary.visible { display: block; }
+  .summary-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; letter-spacing: 0.3em;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .summary-divider { width: 40px; height: 1px; background: rgba(201,169,110,0.3); margin: 1rem auto; }
+  .summary-line {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: rgba(250,247,242,0.8);
+  }
+  .summary-total {
+    display: flex; justify-content: space-between;
+    padding: 10px 0 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--gold);
+  }
+  .summary-gift-badge {
+    display: inline-block;
+    background: rgba(201,169,110,0.2); color: var(--gold);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 999px; margin: 1rem 0 0.5rem;
+    border: 1px solid rgba(201,169,110,0.3);
+  }
+  .btn-new-order {
+    margin-top: 1.5rem;
+    background: rgba(201,169,110,0.15); color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 10px 24px; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    border-radius: 2px; transition: all 0.3s;
+  }
+  .btn-new-order:hover { background: rgba(201,169,110,0.25); }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 2.5rem 1rem;
+    font-size: 0.7rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: rgba(92,61,46,0.4);
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ SPLASH ══ -->
+<div id="splash" onclick="enterSite()">
+  <div class="splash-texture"></div>
+  <div class="splash-inner">
+    <div class="splash-brand">ALISSENCE</div>
+    <div class="splash-sub">Jabones Artesanales</div>
+    <div class="splash-divider"></div>
+    <div class="splash-cta">
+      Descubrir colección <span class="splash-cta-arrow">→</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SITE ══ -->
+<div id="site">
+
+  <header>
+    <div class="header-brand">ALISSENCE</div>
+    <div class="header-tagline">Jabones Artesanales · Hecho a mano</div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow">Colección Artesanal</div>
+    <h1 class="hero-title">El ritual del<br><em>cuidado consciente</em></h1>
+    <p class="hero-body">
+      En ALISSENCE creemos que el baño es un momento sagrado. Cada barra está elaborada a mano con ingredientes naturales seleccionados, sin conservadores artificiales ni sulfatos agresivos. La piel lo nota desde la primera espuma.
+    </p>
+    <div class="hero-pills">
+      <span class="hero-pill">100% Natural</span>
+      <span class="hero-pill">Sin sulfatos</span>
+      <span class="hero-pill">Hecho a mano</span>
+      <span class="hero-pill">Sin conservadores</span>
+    </div>
+    <div class="scroll-hint">↓ Ver colección</div>
+  </section>
+
+  <!-- CATALOG -->
+  <div class="section-header">
+    <div class="section-label">Nuestros jabones</div>
+    <h2 class="section-title">Elige tu favorito</h2>
+  </div>
+
+  <div id="catalog">
+    <div class="soap-grid" id="soapGrid"></div>
+  </div>
+
+  <!-- CART -->
+  <div id="cart-section">
+    <div class="section-header" style="padding-top:0">
+      <div class="section-label">Tu selección</div>
+      <h2 class="section-title">Carrito</h2>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1rem;">
+      <div>
+        <div style="font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-soft);margin-bottom:4px;">Total</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--brown);" id="cartTotal">$0</div>
+      </div>
+      <button class="btn-add" style="width:auto;padding:14px 32px;" onclick="openOrderModal()">
+        Generar pedido →
+      </button>
+    </div>
+  </div>
+
+</div><!-- /site -->
+
+<!-- ══ SOAP MODAL ══ -->
+<div class="modal-backdrop" id="soapModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="modal-swatch-mini" id="modalSwatch"></div>
+        <div>
+          <div style="font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);">Jabón artesanal</div>
+          <div class="modal-title" id="modalTitle"></div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal('soapModal')">✕</button>
+    </div>
+
+    <div class="modal-section-label">Elige el tamaño</div>
+    <div class="size-options">
+      <button class="size-btn active" data-size="chica" data-price="100" onclick="selectSize(this)">
+        <span class="size-btn-label">Chica</span>
+        <span class="size-btn-price">$100</span>
+      </button>
+      <button class="size-btn" data-size="mediana" data-price="150" onclick="selectSize(this)">
+        <span class="size-btn-label">Mediana</span>
+        <span class="size-btn-price">$150</span>
+      </button>
+      <button class="size-btn" data-size="grande" data-price="200" onclick="selectSize(this)">
+        <span class="size-btn-label">Grande</span>
+        <span class="size-btn-price">$200</span>
+      </button>
+    </div>
+
+    <div class="modal-section-label">Mejora tu experiencia <span style="font-style:italic;text-transform:none;letter-spacing:0;color:var(--text-soft);font-size:0.75rem;">(+$30 c/u)</span></div>
+    <div class="extras-box">
+      <div class="extra-row">
+        <div class="extra-info">
+          <div class="extra-name">Fragancia extra</div>
+          <div class="extra-desc">Aroma más duradero e intenso en tu barra</div>
+        </div>
+        <div class="extra-price">+$30</div>
+        <button class="toggle-btn" id="toggleFragancia" onclick="toggleExtra(this,'fragancia')"></button>
+      </div>
+      <div class="extra-row">
+        <div class="extra-info">
+          <div class="extra-name">Más concentrado</div>
+          <div class="extra-desc">Mayor concentración de ingredientes activos</div>
+        </div>
+        <div class="extra-price">+$30</div>
+        <button class="toggle-btn" id="toggleConcentrado" onclick="toggleExtra(this,'concentrado')"></button>
+      </div>
+    </div>
+
+    <div class="qty-row">
+      <div>
+        <div class="modal-section-label" style="margin-bottom:4px">Cantidad</div>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-num" id="qtyNum">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="modal-section-label" style="margin-bottom:4px">Subtotal</div>
+        <div class="modal-total" id="modalTotal">$100</div>
+      </div>
+    </div>
+
+    <button class="btn-add" onclick="addToCart()">Agregar al carrito</button>
+  </div>
+</div>
+
+<!-- ══ ORDER MODAL ══ -->
+<div class="modal-backdrop" id="orderModal">
+  <div class="modal order-modal">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);">Finalizar compra</div>
+        <div class="modal-title">Tu pedido</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('orderModal')">✕</button>
+    </div>
+
+    <div id="orderContent">
+      <div class="modal-section-label">Datos de contacto</div>
+      <div class="form-group">
+        <label class="form-label">Nombre completo</label>
+        <input class="form-input" type="text" id="orderName" placeholder="Tu nombre">
+      </div>
+      <div class="form-group" style="margin-bottom:1.5rem">
+        <label class="form-label">Teléfono / WhatsApp</label>
+        <input class="form-input" type="tel" id="orderPhone" placeholder="81 1234 5678">
+      </div>
+
+      <!-- GIFT BANNER -->
+      <div class="gift-banner" id="giftBanner" onclick="toggleGift()">
+        <div class="gift-banner-header">
+          <span class="gift-icon">🎁</span>
+          <div>
+            <div class="gift-banner-title">¿Es un regalo?</div>
+            <div class="gift-banner-sub">Personaliza tus barras y el empaque especial</div>
+          </div>
+          <div class="gift-check" id="giftCheck">✓</div>
+        </div>
+
+        <div class="gift-options" onclick="event.stopPropagation()">
+          <div class="form-group">
+            <label class="form-label">Mensaje / dedicatoria</label>
+            <textarea class="form-input" id="giftMessage" rows="2" placeholder="Ej: ¡Feliz cumpleaños! Con cariño..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Texto grabado en las barras</label>
+            <input class="form-input" type="text" id="giftEngraving" maxlength="20" placeholder="Nombre o frase corta (máx. 20 letras)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo de empaque</label>
+            <div class="wrap-options">
+              <button class="wrap-btn active" data-wrap="kraft" onclick="selectWrap(this)">
+                <span class="wrap-icon">🎀</span>
+                <span class="wrap-label">Kraft con listón</span>
+              </button>
+              <button class="wrap-btn" data-wrap="caja" onclick="selectWrap(this)">
+                <span class="wrap-icon">📦</span>
+                <span class="wrap-label">Caja premium</span>
+              </button>
+              <button class="wrap-btn" data-wrap="tela" onclick="selectWrap(this)">
+                <span class="wrap-icon">🪢</span>
+                <span class="wrap-label">Bolsa de tela</span>
+              </button>
+              <button class="wrap-btn" data-wrap="transparente" onclick="selectWrap(this)">
+                <span class="wrap-icon">✨</span>
+                <span class="wrap-label">Celofán brillante</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-add" onclick="generateOrder()">Confirmar pedido</button>
+    </div>
+
+    <!-- RESUMEN FINAL -->
+    <div class="order-summary" id="orderSummary">
+      <div class="summary-logo">ALISSENCE</div>
+      <div style="font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;color:rgba(201,169,110,0.5)">Pedido confirmado</div>
+      <div class="summary-divider"></div>
+      <div id="summaryLines"></div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="summaryTotal"></span>
+      </div>
+      <div id="summaryGiftInfo"></div>
+      <button class="btn-new-order" onclick="resetAll()">Nuevo pedido</button>
+    </div>
+  </div>
+</div>
+
+<footer>© ALISSENCE · Jabones Artesanales · Hecho con amor 🧼</footer>
+
+<script>
+const SOAPS = [
+  { id:'avena',    name:'Avena',          icon:'🌾', bg:'#F5ECD7', desc:'Suavidad extrema y nutrición profunda. Ideal para piel sensible y seca.', hint:'Hidratante · Suavizante' },
+  { id:'romero',   name:'Romero',          icon:'🌿', bg:'#D4E6C3', desc:'Estimulante y revitalizante. Aroma fresco herbal que despierta los sentidos.', hint:'Revitalizante · Herbal' },
+  { id:'lavanda',  name:'Lavanda',         icon:'💜', bg:'#E0D4F0', desc:'Relajante y calmante. Perfecto para el cuidado nocturno y momentos de paz.', hint:'Calmante · Aromático' },
+  { id:'carbon',   name:'Carbón Activado', icon:'⬛', bg:'#D0CECE', desc:'Limpieza profunda de poros. Elimina impurezas y toxinas de la piel.', hint:'Purificante · Detox' },
+  { id:'frutos',   name:'Frutos Rojos',    icon:'🍓', bg:'#F2D0D0', desc:'Antioxidante natural. Vitaminas que aportan luminosidad y tono parejo.', hint:'Antioxidante · Vitamínico' },
+  { id:'pino',     name:'Pino',            icon:'🌲', bg:'#C8DCC8', desc:'Aromático y refrescante. Aroma de bosque que energiza cuerpo y mente.', hint:'Energizante · Fresco' },
+  { id:'menta',    name:'Menta',           icon:'🍃', bg:'#C8E8E0', desc:'Efecto frío y refrescante. Ideal para ducha de mañana o después del ejercicio.', hint:'Refrescante · Vigorizante' },
+];
+
+let currentSoap = null;
+let selectedSize = { size:'chica', price:100 };
+let extras = { fragancia:false, concentrado:false };
+let qty = 1;
+let cart = [];
+let isGift = false;
+let selectedWrap = 'kraft';
+
+function buildGrid() {
+  const grid = document.getElementById('soapGrid');
+  grid.innerHTML = SOAPS.map(s => `
+    <div class="soap-card" onclick="openSoapModal('${s.id}')">
+      <div class="soap-swatch" style="background:${s.bg}">
+        <div class="soap-swatch-pattern"></div>
+        <div class="soap-swatch-icon">${s.icon}</div>
+      </div>
+      <div class="soap-info">
+        <div class="soap-name">${s.name}</div>
+        <div class="soap-desc">${s.desc}</div>
+        <div class="soap-prices">
+          <span class="price-tag price-sm" onclick="event.stopPropagation();openSoapModalSize('${s.id}','chica')">Chica $100</span>
+          <span class="price-tag price-md" onclick="event.stopPropagation();openSoapModalSize('${s.id}','mediana')">Med $150</span>
+          <span class="price-tag price-lg" onclick="event.stopPropagation();openSoapModalSize('${s.id}','grande')">Grande $200</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openSoapModal(id) {
+  currentSoap = SOAPS.find(s=>s.id===id);
+  extras = {fragancia:false,concentrado:false};
+  qty = 1;
+  selectedSize = {size:'chica',price:100};
+
+  document.getElementById('modalTitle').textContent = currentSoap.name;
+  const sw = document.getElementById('modalSwatch');
+  sw.style.background = currentSoap.bg;
+  sw.textContent = currentSoap.icon;
+
+  document.querySelectorAll('.size-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.size==='chica');
+  });
+  document.getElementById('toggleFragancia').classList.remove('on');
+  document.getElementById('toggleConcentrado').classList.remove('on');
+  document.getElementById('qtyNum').textContent = '1';
+  updateModalTotal();
+  document.getElementById('soapModal').classList.add('open');
+}
+
+function openSoapModalSize(id, size) {
+  openSoapModal(id);
+  const btn = document.querySelector(`.size-btn[data-size="${size}"]`);
+  if(btn) selectSize(btn);
+}
+
+function selectSize(btn) {
+  document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedSize = {size:btn.dataset.size, price:parseInt(btn.dataset.price)};
+  updateModalTotal();
+}
+
+function toggleExtra(btn, key) {
+  extras[key] = !extras[key];
+  btn.classList.toggle('on', extras[key]);
+  updateModalTotal();
+}
+
+function changeQty(delta) {
+  qty = Math.max(1, qty+delta);
+  document.getElementById('qtyNum').textContent = qty;
+  updateModalTotal();
+}
+
+function updateModalTotal() {
+  const extrasTotal = (extras.fragancia?30:0)+(extras.concentrado?30:0);
+  const total = (selectedSize.price + extrasTotal) * qty;
+  document.getElementById('modalTotal').textContent = `$${total}`;
+}
+
+function addToCart() {
+  const extrasTotal = (extras.fragancia?30:0)+(extras.concentrado?30:0);
+  const unitPrice = selectedSize.price + extrasTotal;
+  const extrasList = [];
+  if(extras.fragancia) extrasList.push('Fragancia extra');
+  if(extras.concentrado) extrasList.push('Más concentrado');
+
+  cart.push({
+    id: Date.now(),
+    soap: currentSoap,
+    size: selectedSize.size,
+    basePrice: selectedSize.price,
+    extras: extrasList,
+    unitPrice,
+    qty,
+    total: unitPrice * qty
+  });
+
+  closeModal('soapModal');
+  renderCart();
+}
+
+function renderCart() {
+  const section = document.getElementById('cart-section');
+  if(cart.length===0){ section.classList.remove('visible'); return; }
+  section.classList.add('visible');
+
+  document.getElementById('cartItems').innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      <span class="cart-item-icon">${item.soap.icon}</span>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.soap.name} — ${capitalize(item.size)}</div>
+        <div class="cart-item-detail">${item.extras.length? item.extras.join(', ')+' · ':'' }${item.qty} pieza${item.qty>1?'s':''} × $${item.unitPrice}</div>
+      </div>
+      <div class="cart-item-price">$${item.total}</div>
+      <button class="cart-item-remove" onclick="removeItem(${item.id})">✕</button>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((s,i)=>s+i.total,0);
+  document.getElementById('cartTotal').textContent = `$${total}`;
+}
+
+function removeItem(id) {
+  cart = cart.filter(i=>i.id!==id);
+  renderCart();
+}
+
+function openOrderModal() {
+  if(cart.length===0) return;
+  document.getElementById('orderContent').style.display='block';
+  document.getElementById('orderSummary').classList.remove('visible');
+  document.getElementById('orderModal').classList.add('open');
+}
+
+function toggleGift() {
+  isGift = !isGift;
+  document.getElementById('giftBanner').classList.toggle('selected',isGift);
+  document.getElementById('giftCheck').style.color = isGift?'#fff':'transparent';
+}
+
+function selectWrap(btn) {
+  document.querySelectorAll('.wrap-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedWrap = btn.dataset.wrap;
+}
+
+function generateOrder() {
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  if(!name||!phone){ alert('Por favor ingresa tu nombre y teléfono.'); return; }
+
+  const total = cart.reduce((s,i)=>s+i.total,0);
+  const lines = cart.map(i=>`
+    <div class="summary-line">
+      <span>${i.soap.icon} ${i.soap.name} ${capitalize(i.size)} ×${i.qty}</span>
+      <span>$${i.total}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('summaryLines').innerHTML = `
+    <div class="summary-line"><span>Cliente</span><span>${name}</span></div>
+    <div class="summary-line"><span>Contacto</span><span>${phone}</span></div>
+    ${lines}
+  `;
+  document.getElementById('summaryTotal').textContent = `$${total}`;
+
+  let giftInfo = '';
+  if(isGift) {
+    const msg = document.getElementById('giftMessage').value;
+    const eng = document.getElementById('giftEngraving').value;
+    const wrapLabels = {kraft:'Kraft con listón',caja:'Caja premium',tela:'Bolsa de tela',transparente:'Celofán brillante'};
+    giftInfo = `
+      <div class="summary-gift-badge">🎁 Pedido regalo</div>
+      <div style="font-size:0.8rem;color:rgba(250,247,242,0.6);line-height:1.6;">
+        ${eng?`<div>Grabado: <em style="color:var(--gold)">${eng}</em></div>`:''}
+        ${msg?`<div>Mensaje: ${msg}</div>`:''}
+        <div>Empaque: ${wrapLabels[selectedWrap]}</div>
+      </div>`;
+  }
+  document.getElementById('summaryGiftInfo').innerHTML = giftInfo;
+
+  document.getElementById('orderContent').style.display='none';
+  document.getElementById('orderSummary').classList.add('visible');
+}
+
+function resetAll() {
+  cart = [];
+  isGift = false;
+  closeModal('orderModal');
+  renderCart();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function capitalize(s) { return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function enterSite() {
+  document.getElementById('splash').classList.add('hidden');
+  document.getElementById('site').classList.add('visible');
+}
+
+// Close on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(b=>{
+  b.addEventListener('click', e=>{ if(e.target===b) closeModal(b.id); });
+});
+
+buildGrid();
+</script>
+</body>
+</html>
